@@ -1,15 +1,100 @@
 {
   "name": "blockchain-gaming-platform",
   "version": "1.0.0",
-  "description": "Complete blockchain gaming platform with smart contracts, API, frontend, and leaderboard",
+  "description": "Production-ready blockchain gaming platform with smart contracts, secure API, and modern web interface",
+  "main": "api/index.js",
   "scripts": {
     "install:all": "npm run install:contracts && npm run install:api && npm run install:tools",
     "install:contracts": "cd contracts && npm install",
     "install:api": "cd api && npm install",
     "install:tools": "cd tools && npm install",
+    "start": "npm run start:windows",
+    "start:windows": "start.bat",
+    "start:unix": "./start.sh",
+    "start:ps1": "powershell -ExecutionPolicy Bypass -File start.ps1",
+    "stop": "npm run stop:windows",
+    "stop:windows": "stop.bat",
+    "stop:unix": "./stop.sh",
+    "stop:ps1": "powershell -ExecutionPolicy Bypass -File stop.ps1",
     "start:api": "cd api && npm start",
-    "start:leaderboard": "cd tools && npm start"
+    "start:leaderboard": "cd tools && npm start",
+    "compile": "cd contracts && npm run compile",
+    "deploy": "cd contracts && npm run deploy:local",
+    "test": "npm run test:api && npm run test:contracts",
+    "test:api": "cd api && npm test",
+    "test:contracts": "cd contracts && npm test",
+    "test:all": "npm run test && npm run test:integration",
+    "test:integration": "test-app.bat",
+    "clean": "npm run clean:logs && npm run clean:build",
+    "clean:logs": "del /f /q *.log 2>nul || rm -f *.log",
+    "clean:build": "cd contracts && rmdir /s /q artifacts cache 2>nul || rm -rf artifacts cache",
+    "reset": "npm run stop && npm run clean && npm run install:all",
+    "dev": "npm run start:ps1",
+    "build": "npm run compile && npm run deploy",
+    "lint": "npm run lint:api && npm run lint:contracts",
+    "lint:api": "cd api && npm run lint",
+    "lint:contracts": "cd contracts && npm run lint",
+    "format": "npm run format:api && npm run format:contracts",
+    "format:api": "cd api && npm run format",
+    "format:contracts": "cd contracts && npm run format",
+    "security": "npm audit && npm run security:contracts",
+    "security:contracts": "cd contracts && npm audit",
+    "docs": "echo 'Documentation available in README.md, DEPLOYMENT.md, and CONTRIBUTING.md'",
+    "help": "echo 'Available commands: start, stop, test, clean, reset, build, deploy'"
   },
-  "author": "",
-  "license": "MIT"
+  "keywords": [
+    "blockchain",
+    "gaming",
+    "ethereum",
+    "smart-contracts",
+    "tic-tac-toe",
+    "defi",
+    "web3",
+    "dapp",
+    "cryptocurrency",
+    "gaming-platform",
+    "play-to-earn",
+    "nft",
+    "metaverse"
+  ],
+  "author": {
+    "name": "Blockchain Gaming Platform",
+    "email": "contact@blockchaingaming.com",
+    "url": "https://blockchaingaming.com"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/blockchain-gaming-platform/blockchain-gaming-platform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blockchain-gaming-platform/blockchain-gaming-platform/issues"
+  },
+  "homepage": "https://github.com/blockchain-gaming-platform/blockchain-gaming-platform#readme",
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/blockchain-gaming-platform"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3"
+  },
+  "workspaces": [
+    "contracts",
+    "api",
+    "tools"
+  ],
+  "os": [
+    "win32",
+    "darwin",
+    "linux"
+  ],
+  "cpu": [
+    "x64",
+    "arm64"
+  ]
 }
